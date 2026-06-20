@@ -36,7 +36,7 @@ export function renderVisitorsTable(visitors, onDelete) {
         <td>${escapeHtml(visitor.interes)}</td>
         <td>${escapeHtml(visitor.telefono)}</td>
         <td>
-          <button class="btn btn-outline-danger btn-sm" data-delete-id="${visitor.id}">
+          <button class="btn btn-danger btn-sm delete-btn" type="button" data-delete-id="${visitor.id}">
             <i class="bi bi-trash"></i> Eliminar
           </button>
         </td>
@@ -45,8 +45,12 @@ export function renderVisitorsTable(visitors, onDelete) {
     )
     .join("");
 
-  table.querySelectorAll("[data-delete-id]").forEach((button) => {
-    button.addEventListener("click", () => onDelete(button.dataset.deleteId));
+  table.querySelectorAll(".delete-btn").forEach((button) => {
+    button.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onDelete(button.getAttribute("data-delete-id"));
+    });
   });
 }
 

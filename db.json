@@ -38,5 +38,6 @@
       "descripcion": "Este es un ejemplo de registro de bug. El estudiante debe reemplazarlo por sus propios hallazgos.",
       "evidencia": "evidencias/antes/telefono-incompleto.png"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

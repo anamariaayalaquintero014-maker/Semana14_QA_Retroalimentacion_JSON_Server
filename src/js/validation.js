@@ -11,9 +11,9 @@ export function validateVisitor(data) {
   }
 
   // RETO QA: revisa si la longitud esperada del telefono es adecuada para el caso colombiano.
-  const onlyNumbers = data.telefono.replace(/\D/g, "");
-  if (!onlyNumbers || onlyNumbers.length < 7) {
-    errors.telefono = "El telefono debe tener suficientes digitos numericos.";
+  const onlyNumbers = String(data.telefono || "").replace(/\D/g, "");
+  if (!onlyNumbers || onlyNumbers.length !== 10) {
+    errors.telefono = "El telefono debe tener exactamente 10 digitos numericos.";
   }
 
   if (!data.interes) {
@@ -21,8 +21,8 @@ export function validateVisitor(data) {
   }
 
   // RETO QA: considera si el comentario deberia tener una longitud minima.
-  if (!data.comentario) {
-    errors.comentario = "Escribe un comentario breve.";
+  if (!data.comentario || data.comentario.trim().length < 10) {
+    errors.comentario = "Escribe un comentario breve de al menos 10 caracteres.";
   }
 
   return {

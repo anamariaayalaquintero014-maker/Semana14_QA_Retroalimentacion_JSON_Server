@@ -67,6 +67,7 @@ async function handleSubmit(event) {
 
   try {
     await createVisitor(visitor);
+    await loadVisitors();
     form.reset();
     showSuccess("El visitante fue guardado en JSON Server.");
 
@@ -79,6 +80,11 @@ async function handleSubmit(event) {
 }
 
 async function handleDelete(id) {
+  if (!id || id.trim() === "") {
+    showError("Error: No se especifico un ID valido.");
+    return;
+  }
+
   const confirmed = await confirmDelete();
   if (!confirmed) return;
 
@@ -87,8 +93,8 @@ async function handleDelete(id) {
     showSuccess("Registro eliminado correctamente.");
     await loadVisitors();
   } catch (error) {
-    console.error(error);
-    showError("No se pudo eliminar el registro.");
+    console.error("Error al eliminar:", error);
+    showError("No se pudo eliminar el registro. Verifica la consola para mas detalles.");
   }
 }
 

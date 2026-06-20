@@ -4,10 +4,10 @@ Marca cada punto cuando lo hayas revisado.
 
 ## Instalacion y ejecucion
 
-- [ ] Ejecute `npm install` sin errores.
-- [ ] Ejecute `npm run start` correctamente.
-- [ ] El sitio abre en `http://localhost:5173/`.
-- [ ] JSON Server abre en `http://localhost:3001/visitantes`.
+- [x] Ejecute `npm install` sin errores.
+- [x] Ejecute `npm run start` correctamente.
+- [x] El sitio abre en `http://localhost:5173/`.
+- [x] JSON Server abre en `http://localhost:3001/visitantes`.
 
 ## Funcionalidad
 
@@ -22,12 +22,12 @@ Marca cada punto cuando lo hayas revisado.
 
 ## Validaciones
 
-- [ ] El nombre no permite valores vacios o demasiado cortos.
-- [ ] El correo debe tener formato valido.
-- [ ] El telefono exige una longitud adecuada.
-- [ ] El interes principal es obligatorio.
-- [ ] El comentario tiene una longitud minima razonable.
-- [ ] Los mensajes de error son claros.
+- [x] El nombre no permite valores vacios o demasiado cortos.
+- [x] El correo debe tener formato valido.
+- [x] El telefono exige una longitud adecuada.
+- [x] El interes principal es obligatorio.
+- [x] El comentario tiene una longitud minima razonable.
+- [x] Los mensajes de error son claros.
 
 ## Usabilidad y accesibilidad
 

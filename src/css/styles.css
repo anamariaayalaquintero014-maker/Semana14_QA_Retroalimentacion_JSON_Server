@@ -69,12 +69,39 @@ body {
 }
 
 .form-label {
-  font-weight: 650;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--brand-dark);
+}
+
+.invalid-feedback {
+  display: block;
+  color: #dc3545;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #dc3545;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='12 12 20 20'%3e%3ccircle cx='22' cy='22' r='9' fill='none' stroke='%23dc3545' stroke-width='3'/%3e%3cpath fill='%23dc3545' d='M20 17h4v10h-4z'/%3e%3ccircle cx='22' cy='30' r='1' fill='%23dc3545'/%3e%3c/svg%3e");
 }
 
 .btn-primary {
   background: #0d6efd;
   border-color: #0d6efd;
+}
+
+.btn-danger {
+  background: #dc3545;
+  border-color: #dc3545;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background: #bb2d3b;
+  border-color: #bb2d3b;
 }
 
 /* RETO QA: este estado de foco podria mejorarse para navegacion con teclado. */
@@ -83,7 +110,9 @@ a:focus,
 input:focus,
 select:focus,
 textarea:focus {
-  outline: none;
+  outline: 3px solid rgba(13, 110, 253, 0.6);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
 }
 
 .empty-state {
@@ -105,6 +134,13 @@ textarea:focus {
 
 .table th {
   white-space: nowrap;
+  font-weight: 700;
+  background-color: #f8f9fa;
+  color: var(--brand-dark);
+}
+
+.table td {
+  vertical-align: middle;
 }
 
 .badge-priority {
